@@ -88,12 +88,24 @@ from FileHub.models import Main_Storage, Raw_Storage
 
 def files(request):
     if not settings.DATABASE_SECTION_READY:
+        upload_result = None
+        upload_error = None
+
         if request.method == "POST":
-            return redirect("file_upload")
+            uploaded_file = request.FILES.get("document")
+            if uploaded_file:
+                upload_result = {
+                    "name": uploaded_file.name,
+                    "size": uploaded_file.size,
+                }
+            else:
+                upload_error = "Choose a file before uploading."
 
         return render(request, "file_upload.html", {
             "file_count": 0,
             "database_section_ready": False,
+            "upload_result": upload_result,
+            "upload_error": upload_error,
         })
 
     if request.method == "POST":
