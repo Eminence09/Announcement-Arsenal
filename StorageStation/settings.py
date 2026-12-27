@@ -276,6 +276,12 @@ DATABASES = {
     )
 }
 
+# Temporary hosting mode. Set to "true" only after database-backed features
+# are configured and ready for deployment.
+DATABASE_SECTION_READY = (
+    os.environ.get("DATABASE_SECTION_READY", "False").lower() == "true"
+)
+
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
     {

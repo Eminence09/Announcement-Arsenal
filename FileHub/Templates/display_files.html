@@ -90,6 +90,16 @@
       }
       .empty h2 { margin: 0 0 8px; }
       .empty p { margin: 0 0 20px; color: var(--muted); }
+      .database-warning {
+        margin: 18px 0;
+        padding: 14px 18px;
+        border: 1px solid #e5c56f;
+        border-radius: 12px;
+        color: #6b5011;
+        background: #fff8dc;
+        font-size: 14px;
+        font-weight: 750;
+      }
       @media (max-width: 720px) {
         .shell { padding: 14px 16px 40px; }
         .header { align-items: flex-start; }
@@ -102,6 +112,11 @@
   </head>
   <body>
     <div class="shell">
+      {% if not database_section_ready %}
+      <div class="database-warning" role="status">
+        Database section is yet to be updated. File hosting will be available after the database is configured.
+      </div>
+      {% endif %}
       <nav>
         <a class="brand" href="{% url 'file_upload' %}">
           <span class="brand-mark" aria-hidden="true">

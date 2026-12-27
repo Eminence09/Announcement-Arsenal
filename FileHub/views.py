@@ -81,11 +81,21 @@
 
 from django.shortcuts import get_object_or_404, redirect, render
 from django.core.files.storage import default_storage
+from django.conf import settings
 
 from FileHub.models import Main_Storage, Raw_Storage
 
 
 def files(request):
+    if not settings.DATABASE_SECTION_READY:
+        if request.method == "POST":
+            return redirect("file_upload")
+
+        return render(request, "file_upload.html", {
+            "file_count": 0,
+            "database_section_ready": False,
+        })
+
     if request.method == "POST":
         pdf_file = request.FILES.get("document")
 
@@ -109,6 +119,13 @@ def files(request):
 
 
 def show_data(request):
+    if not settings.DATABASE_SECTION_READY:
+        return render(request, "display_files.html", {
+            "fileupload_list": [],
+            "file_count": 0,
+            "database_section_ready": False,
+        })
+
     stored_files = Raw_Storage.objects.all().order_by("-id")
 
     context = {
@@ -120,6 +137,9 @@ def show_data(request):
 
 
 def delete_file(request, file_id):
+    if not settings.DATABASE_SECTION_READY:
+        return redirect("show_data")
+
     if request.method == "POST":
         stored_file = get_object_or_404(
             Raw_Storage,
@@ -141,6 +161,9 @@ def delete_file(request, file_id):
 
 
 def delete_all_file(request):
+    if not settings.DATABASE_SECTION_READY:
+        return redirect("show_data")
+
     if request.method == "POST":
 
         # Collect all unique file paths from both models.
