@@ -152,7 +152,7 @@
     <div class="shell">
       {% if not database_section_ready %}
       <div class="database-warning" role="status">
-        Demo upload mode: files are accepted but not saved to the database or file storage. They disappear when you leave or refresh this page.
+        Demo upload mode: files are kept in temporary server storage for up to 30 minutes after your last activity. Expired files are cleaned on a later request and may be lost if the service restarts.
       </div>
       {% endif %}
       {% if upload_result %}
@@ -177,10 +177,13 @@
         <section>
           <div class="eyebrow">Simple file storage</div>
           <h1>Store it.<br />Find it fast.</h1>
-          <p class="lead">Try uploading a file. In demo mode, it is accepted for this request only and then discarded.</p>
+          <p class="lead">Upload files for a temporary session. They are not saved in the database and expire after inactivity.</p>
           <div class="stats">
             <div class="stat"><strong>1-click</strong><span>quick upload</span></div>
-            <div class="stat"><strong>{{ file_count }}</strong><span>stored file{{ file_count|pluralize }}</span></div>
+            <div class="stat">
+              <strong>{{ file_count }}</strong>
+              <span>{% if database_section_ready %}stored file{{ file_count|pluralize }}{% else %}temporary file{{ file_count|pluralize }} in this session{% endif %}</span>
+            </div>
           </div>
         </section>
 

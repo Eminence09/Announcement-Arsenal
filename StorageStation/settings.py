@@ -281,6 +281,7 @@ DATABASES = {
 DATABASE_SECTION_READY = (
     os.environ.get("DATABASE_SECTION_READY", "False").lower() == "true"
 )
+TEMP_UPLOAD_SESSION_AGE = 30 * 60
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
